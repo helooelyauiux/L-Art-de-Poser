@@ -5,10 +5,12 @@ import { randomBytes, createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, normalize, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(ROOT, 'public');
-const DATA = process.env.DATA_DIR || join(ROOT, 'data');
+// On Vercel the project folder is read-only, so use the temporary folder (wiped between restarts).
+const DATA = process.env.DATA_DIR || (process.env.VERCEL ? join(tmpdir(), 'alaala') : join(ROOT, 'data'));
 const FILES = join(DATA, 'strips');
 const PORT = Number(process.env.PORT ?? 3000);
 const MAX_BODY = 12 * 1024 * 1024;
@@ -179,4 +181,9 @@ export const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`L’Art de Poser is open at http://localhost:${server.address().port}`));
+// Vercel runs the exported server itself; everywhere else, start listening.
+if (!process.env.VERCEL) {
+  server.listen(PORT, () => console.log(`L’Art de Poser is open at http://localhost:${server.address().port}`));
+}
+
+export default server;
