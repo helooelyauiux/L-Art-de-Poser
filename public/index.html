@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a060e">
+<title>Alaala Photo Booth</title>
+<meta name="description" content="Alaala is a vintage photo booth that prints your memories as keepsake strips.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="#/">Alaala</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="">Home</a>
+    <a href="#/booth" data-nav="booth">Booth</a>
+    <a href="#/wall" data-nav="wall">The wall</a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="link" id="soundBtn" aria-pressed="true">Sound on</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Some memories deserve paper.</h1>
+        <p><em>Alaala</em> is French for the art of posing. Step behind the curtain, strike a few poses and watch your strip print.</p>
+        <div class="actions">
+          <a class="btn" href="#/booth">Step into the booth</a>
+          <button type="button" class="btn ghost" id="reprintBtn">Print the sample again</button>
+        </div>
+      </div>
+      <div id="homeMachine" class="machine-mount"></div>
+    </div>
+  </section>
+
+  <section id="view-booth" class="view">
+    <h1 class="title">The booth</h1>
+    <div class="booth">
+      <div class="cabinet silver">
+        <div class="stage">
+          <video id="video" autoplay playsinline muted></video>
+          <div class="curtain left"></div><div class="curtain right"></div>
+          <div class="flash" id="flash"></div>
+          <div class="countdown" id="countdown" aria-live="assertive"></div>
+        </div>
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="status" id="boothStatus" role="status">Opening the curtain.</p>
+      </div>
+
+      <div class="console">
+        <fieldset>
+          <legend>Poses per strip</legend>
+          <div class="seg" id="shotSeg"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Countdown</legend>
+          <div class="seg" id="timerSeg"></div>
+        </fieldset>
+        <button type="button" class="shutter" id="captureBtn" disabled><span>Start</span></button>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="flipBtn">Switch camera</button>
+          <label class="btn ghost file">Use my photos<input type="file" id="fileInput" accept="image/*" multiple></label>
+        </div>
+      </div>
+    </div>
+    <div class="frames" id="frames"></div>
+    <div class="actions center"><button type="button" class="btn" id="toStudioBtn" hidden>Choose your look</button></div>
+  </section>
+
+  <section id="view-studio" class="view">
+    <h1 class="title">Choose your film</h1>
+    <div class="studio">
+      <div class="preview"><div class="cabinet silver"><div class="recess"><canvas id="preview" aria-label="Preview of your strip"></canvas></div></div></div>
+      <div class="controls">
+        <fieldset><legend>Film</legend><div class="films" id="filmGrid"></div></fieldset>
+        <fieldset><legend>Frame</legend><div class="frameGrid" id="frameSeg"></div></fieldset>
+        <label class="field">Caption
+          <input type="text" id="caption" maxlength="28" placeholder="Clara and James" autocomplete="off">
+        </label>
+        <label class="check"><input type="checkbox" id="dateChk" checked> Stamp today's date</label>
+        <label class="field">Brightness<input type="range" id="brightness" min="50" max="150" value="100"></label>
+        <label class="field">Contrast<input type="range" id="contrast" min="50" max="150" value="100"></label>
+        <label class="field">Grain<input type="range" id="grain" min="0" max="100" value="20"></label>
+        <fieldset><legend>Strips to print</legend><div class="seg" id="copySeg"></div></fieldset>
+        <div class="actions">
+          <button type="button" class="btn" id="printBtn">Print my strip</button>
+          <a class="btn ghost" href="#/booth">Back to the booth</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-print" class="view">
+    <h1 class="title" id="printTitle">Printing</h1>
+    <div class="printing">
+      <div id="printMachine" class="machine-mount"></div>
+      <div class="after">
+        <p id="printNote" role="status"></p>
+        <div class="actions column" id="printActions">
+          <button type="button" class="btn" id="designBtn">Design my strip</button>
+          <button type="button" class="btn ghost" id="downloadBtn">Download</button>
+          <button type="button" class="btn ghost" id="shareBtn">Copy share link</button>
+          <button type="button" class="btn ghost" id="wallBtn">Pin to the wall</button>
+          <button type="button" class="btn ghost" id="paperBtn">Print on paper</button>
+          <button type="button" class="link" id="againBtn">Take new photos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-design" class="view">
+    <h1 class="title">Design studio</h1>
+    <p class="lead">Drag your strips and stickers anywhere. Pull the round arrow to turn or resize.</p>
+    <div class="design">
+      <div class="board cabinet silver">
+        <canvas id="designCanvas" tabindex="0" aria-label="Design table. Arrow keys move the selected item, plus and minus resize it, square brackets turn it, Delete removes a sticker."></canvas>
+        <div class="toolbar" role="toolbar" aria-label="Edit selected item">
+          <button type="button" data-act="undo">Undo</button>
+          <button type="button" data-act="bigger">Bigger</button>
+          <button type="button" data-act="smaller">Smaller</button>
+          <button type="button" data-act="left">Turn left</button>
+          <button type="button" data-act="right">Turn right</button>
+          <button type="button" data-act="flip">Flip</button>
+          <button type="button" data-act="front">To front</button>
+          <button type="button" data-act="back">To back</button>
+          <button type="button" data-act="copy">Duplicate</button>
+          <button type="button" data-act="remove">Remove</button>
+        </div>
+      </div>
+      <div class="controls">
+        <fieldset><legend>Stickers</legend>
+          <div class="tabs" id="stickerTabs"></div>
+          <div class="tray" id="stickerTray"></div>
+          <button type="button" class="link" id="clearBtn">Remove all stickers</button>
+        </fieldset>
+        <fieldset><legend id="frameLegend">Frame for all strips</legend><div class="frameGrid" id="designFrames"></div></fieldset>
+        <fieldset><legend>Table colour</legend><div class="swatches" id="tableSeg"></div></fieldset>
+        <div class="actions">
+          <button type="button" class="btn" id="designDownload">Download design</button>
+          <button type="button" class="btn ghost" id="designShare">Copy share link</button>
+          <button type="button" class="btn ghost" id="designWall">Pin to the wall</button>
+          <button type="button" class="btn ghost" id="designPaper">Print on paper</button>
+          <a class="link" href="#/print">Back to printing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-wall" class="view">
+    <h1 class="title">The wall</h1>
+    <p class="lead" id="wallNote"></p>
+    <div class="cabinet silver wallboard"><div class="recess table" id="wallGrid"></div></div>
+    <div class="actions center"><button type="button" class="btn ghost" id="moreBtn" hidden>Show older strips</button></div>
+  </section>
+</main>
+
+<dialog id="stripDialog" aria-label="Strip">
+  <img id="dialogImg" alt="">
+  <p id="dialogMeta"></p>
+  <div class="actions column" id="dialogActions"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<img id="paperPrint" alt="">
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
