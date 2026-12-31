@@ -1,4 +1,4 @@
-# Alaala
+# L-Art-de-Poser
 
 A vintage photo booth that prints keepsake strips. *Alaala* is Tagalog for a memory or keepsake.
 
