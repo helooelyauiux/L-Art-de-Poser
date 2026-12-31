@@ -49,7 +49,7 @@ export function composeStrip(canvas, photos, o) {
   ctx.fillStyle = frame.ink;
   ctx.textAlign = 'center';
   ctx.font = "88px 'Pinyon Script', cursive";
-  ctx.fillText('Alaala', W / 2, base + 92);
+  ctx.fillText('L’Art de Poser', W / 2, base + 92);
   if (o.caption) {
     ctx.font = "500 32px 'Bodoni Moda', serif";
     ctx.fillText(o.caption, W / 2, base + 144, pw);

@@ -247,7 +247,7 @@ function download() {
     ctx.drawImage(canvas, canvas.width + 80, 40);
     href = sheet.toDataURL('image/png');
   }
-  saveAs(href, 'alaala-strip.png');
+  saveAs(href, 'lart-de-poser-strip.png');
 }
 const saveAs = (href, name) => el('a', { href, download: name }).click();
 
@@ -319,7 +319,7 @@ function openStrip(strip) {
     return b;
   };
   $('#dialogActions').replaceChildren(
-    button('Download', () => saveAs(strip.image, 'alaala-strip.png'), 'btn'),
+    button('Download', () => saveAs(strip.image, 'lart-de-poser-strip.png'), 'btn'),
     button('Print on paper', () => paperPrint(strip.image)),
     button('Copy share link', () => shareLink(strip)),
     ...(keys[strip.id] ? [button('Take off the wall', async () => {
@@ -525,7 +525,7 @@ async function saveDesign() {
   return savedDesign.strip;
 }
 $('#designBtn').onclick = () => { location.hash = '#/design'; };
-$('#designDownload').onclick = () => saveAs(designer.export().toDataURL('image/png'), 'alaala-design.png');
+$('#designDownload').onclick = () => saveAs(designer.export().toDataURL('image/png'), 'lart-de-poser-design.png');
 $('#designShare').onclick = (e) => act(e.currentTarget, async () => shareLink(await saveDesign()));
 $('#designWall').onclick = (e) => act(e.currentTarget, async () => setOnWall(await saveDesign(), true));
 $('#designPaper').onclick = (e) => act(e.currentTarget, () => paperPrint(designer.export().toDataURL('image/png'), true));

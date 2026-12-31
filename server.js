@@ -1,4 +1,4 @@
-// Alaala server. Zero dependencies: Node 22.13+ with built-in SQLite.
+// L’Art de Poser server. Zero dependencies: Node 22.13+ with built-in SQLite.
 import http from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { randomBytes, createHash } from 'node:crypto';
@@ -179,4 +179,4 @@ export const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`Alaala is open at http://localhost:${server.address().port}`));
+server.listen(PORT, () => console.log(`L’Art de Poser is open at http://localhost:${server.address().port}`));

@@ -7,7 +7,7 @@ export function createMachine(mount) {
   mount.innerHTML = `
     <div class="machine silver">
       <div class="cavity"><div class="slot"></div><div class="feed"></div></div>
-      <div class="plate"><span>Alaala</span><i class="bulb" aria-hidden="true"></i></div>
+      <div class="plate"><span>L’Art de Poser</span><i class="bulb" aria-hidden="true"></i></div>
     </div>`;
   const machine = mount.firstElementChild;
   const feed = mount.querySelector('.feed');

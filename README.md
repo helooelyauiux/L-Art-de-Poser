@@ -1,6 +1,6 @@
-# L-Art-de-Poser
+# L’Art de Poser
 
-A vintage photo booth that prints keepsake strips. *Alaala* is Tagalog for a memory or keepsake.
+A vintage photo booth that prints keepsake strips. *L’Art de Poser* is French for the art of posing.
 
 ## Run it
 
