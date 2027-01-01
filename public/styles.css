@@ -75,6 +75,7 @@ main{max-width:1120px;margin:0 auto;padding:28px 20px 72px}
 .plate{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font:400 1.9rem/1 var(--script)}
 .bulb{width:12px;height:12px;border-radius:50%;background:#5c1420;box-shadow:0 0 0 3px var(--gunmetal)}
 .machine.busy .bulb{background:#ff5a5a;animation:blink .5s steps(2) infinite}
+#printMachine .machine.done .bulb{background:#3ddc6f;box-shadow:0 0 0 3px var(--gunmetal),0 0 10px #3ddc6f}
 .machine.busy{animation:hum .12s linear infinite}
 @keyframes blink{50%{opacity:.25}}
 @keyframes hum{50%{transform:translateY(.7px)}}
