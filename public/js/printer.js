@@ -17,7 +17,7 @@ export function createMachine(mount) {
     const me = ++run;
     feed.classList.remove('free');
     feed.replaceChildren();
-    machine.classList.remove('busy');
+    machine.classList.remove('busy', 'done');
     for (let i = 0; i < copies; i++) {
       const img = new Image();
       img.src = src;
@@ -60,6 +60,7 @@ export function createMachine(mount) {
       feed.classList.add('free');
       draggable(img);
     }
+    machine.classList.add('done');
   }
   return { print };
 }
