@@ -1,6 +1,7 @@
 ﻿import { FILMS } from './filters.js';
 import { developPhoto, composeStrip, sampleStrip, fontsReady, cover } from './strip.js';
 import { createMachine } from './printer.js';
+import { qrModules } from './qr.js';
 import { FRAMES, frameSwatch } from './frames.js';
 import { STICKERS, stickerUrl } from './stickers.js';
 import { createDesigner, TABLES } from './design.js';
@@ -252,12 +253,37 @@ function download() {
 }
 const saveAs = (href, name) => el('a', { href, download: name }).click();
 
+function qrCanvas(text) {
+  const grid = qrModules(text);
+  if (!grid) return null;
+  const scale = 8, quiet = 4, side = (grid.length + quiet * 2) * scale;
+  const canvas = el('canvas', { width: side, height: side, className: 'qr' });
+  canvas.setAttribute('aria-label', 'QR code for the share link');
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, side, side);
+  ctx.fillStyle = '#000';
+  grid.forEach((row, y) => row.forEach((dark, x) => {
+    if (dark) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+  }));
+  return canvas;
+}
 async function shareLink(strip) {
   const link = `${location.origin}/#/s/${strip.id}`;
-  try {
-    await navigator.clipboard.writeText(link);
-    toast('Link copied. Anyone who has it can see this strip.');
-  } catch { window.prompt('Copy this link. Anyone who has it can see this strip.', link); }
+  let copied = true;
+  try { await navigator.clipboard.writeText(link); } catch { copied = false; }
+  const dialog = el('dialog', { className: 'share' });
+  const close = el('button', { type: 'button', className: 'link', textContent: 'Close' });
+  close.onclick = () => dialog.close();
+  dialog.onclose = () => dialog.remove();
+  dialog.append(...[
+    qrCanvas(link),
+    el('p', { textContent: copied ? 'Scan to get your strip. The link is copied too.' : 'Scan to get your strip, or copy the link below.' }),
+    el('p', { className: 'share-link', textContent: link }),
+    close,
+  ].filter(Boolean));
+  document.body.append(dialog);
+  dialog.showModal();
 }
 async function paperPrint(src, wide = false) {
   const img = $('#paperPrint');
