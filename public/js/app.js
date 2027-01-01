@@ -106,11 +106,21 @@ function grab() {
   return c;
 }
 
+// A card suggesting what to do, shown while the countdown runs. Add your own here.
+const POSES = ['Wink', 'Back to back', 'Blow a kiss', 'Big laugh', 'Peace sign', 'Look surprised',
+  'Chin on hand', 'Over the shoulder', 'Silly face', 'Serious model', 'Make a heart', 'Cheek to cheek'];
+let deck = [];
+function nextPose() {
+  if (!deck.length) deck = [...POSES].sort(() => Math.random() - 0.5);
+  return deck.pop();
+}
+
 async function takeShot(session) {
+  const card = el('p', { className: 'pose', textContent: nextPose() });
   const count = $('#countdown');
   const lamps = [...document.querySelectorAll('.lamps i')];
   for (let n = state.seconds; n > 0; n--) {
-    count.replaceChildren(el('span', { textContent: n }));
+    count.replaceChildren(el('span', { textContent: n }), card);
     lamps.forEach((l, i) => l.classList.toggle('on', i < Math.min(n, 3)));
     beep(n === 1);
     await wait(1000);
