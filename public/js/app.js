@@ -85,7 +85,7 @@ async function startCamera() {
     state.stream = stream;
     video.srcObject = stream;
     await video.play();
-    video.classList.toggle('mirror', state.facing === 'user');
+    video.classList.toggle('mirror', isMirrored());
     stage.classList.add('open');
     $('#captureBtn').disabled = false;
     status('Get comfortable, then press Start.');
@@ -96,10 +96,11 @@ async function startCamera() {
   }
 }
 
+const isMirrored = () => state.facing !== 'user';
 function grab() {
   const c = el('canvas', { width: video.videoWidth || 640, height: video.videoHeight || 480 });
   const ctx = c.getContext('2d');
-  if (state.facing === 'user') { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+  if (isMirrored()) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
   ctx.drawImage(video, 0, 0, c.width, c.height);
   return c;
 }
