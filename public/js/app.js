@@ -1,4 +1,4 @@
-import { FILMS } from './filters.js';
+﻿import { FILMS } from './filters.js';
 import { developPhoto, composeStrip, sampleStrip, fontsReady, cover } from './strip.js';
 import { createMachine } from './printer.js';
 import { FRAMES, frameSwatch } from './frames.js';
@@ -96,7 +96,7 @@ async function startCamera() {
   }
 }
 
-const isMirrored = () => state.facing !== 'user';
+const isMirrored = () => state.facing === 'user';
 function grab() {
   const c = el('canvas', { width: video.videoWidth || 640, height: video.videoHeight || 480 });
   const ctx = c.getContext('2d');
